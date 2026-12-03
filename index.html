@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Auto Ride Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+
+    <header class="top-header">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <span class="material-icons-round">local_taxi</span>
+            </div>
+
+            <div>
+                <h2>AutoTracker</h2>
+                <p>Personal Ride Manager</p>
+            </div>
+
+        </div>
+
+        <button class="profile-btn">
+            <span class="material-icons-round">person</span>
+        </button>
+
+    </header>
+
+
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+
+        <section id="homePage">
+
+            <section class="welcome">
+
+                <p>WELCOME BACK 👋</p>
+
+                <h1>Your Ride Dashboard</h1>
+
+                <span>Manage your daily auto rides easily.</span>
+
+            </section>
+
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card rides-card">
+
+                    <div class="stat-icon">
+                        <span class="material-icons-round">directions_car</span>
+                    </div>
+
+                    <p>Today's Rides</p>
+
+                    <h2 id="totalRides">0</h2>
+
+                </div>
+
+
+                <div class="stat-card amount-card">
+
+                    <div class="stat-icon">
+                        <span class="material-icons-round">payments</span>
+                    </div>
+
+                    <p>Today's Amount</p>
+
+                    <h2 id="totalAmount">₹0</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADD RIDE -->
+
+            <section class="quick-actions">
+
+                <button class="add-ride-btn" onclick="openRideForm()">
+
+                    <span class="material-icons-round">add_circle</span>
+
+                    Add New Ride
+
+                </button>
+
+            </section>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <span class="material-icons-round">search</span>
+
+                <input
+                    type="text"
+                    id="searchRide"
+                    placeholder="Search pickup or drop..."
+                >
+
+            </div>
+
+
+            <!-- TODAY RIDES -->
+
+            <div id="todayRideList">
+
+                <div class="empty-state">
+
+                    <span class="material-icons-round">directions_car</span>
+
+                    <h3>No Rides Yet</h3>
+
+                    <p>Add your first auto ride.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY PAGE -->
+
+        <section id="historyPage" style="display:none">
+
+            <!-- HOME BUTTON -->
+
+            <button
+                class="edit-btn"
+                onclick="showPage('home')">
+
+                <span class="material-icons-round">home</span>
+
+                Home
+
+            </button>
+
+
+            <div class="welcome">
+
+                <p>YOUR JOURNEY RECORDS 📅</p>
+
+                <h1>Ride History</h1>
+
+                <span>Check your daily rides and collection.</span>
+
+            </div>
+
+
+            <!-- HISTORY SEARCH -->
+
+            <div class="search-box">
+
+                <span class="material-icons-round">search</span>
+
+                <input
+                    type="text"
+                    id="historySearch"
+                    placeholder="Search pickup or drop..."
+                >
+
+            </div>
+
+
+            <!-- DATE FILTER -->
+
+            <div class="search-box">
+
+                <span class="material-icons-round">calendar_month</span>
+
+                <input
+                    type="date"
+                    id="historyDateFilter"
+                >
+
+            </div>
+
+
+            <!-- CLEAR FILTER -->
+
+            <button
+                class="edit-btn"
+                onclick="clearHistoryFilter()">
+
+                <span class="material-icons-round">restart_alt</span>
+
+                Show All Days
+
+            </button>
+
+
+            <!-- HISTORY LIST -->
+
+            <div id="dailyHistoryList">
+
+                <div class="empty-state">
+
+                    <span class="material-icons-round">history</span>
+
+                    <h3>No History Yet</h3>
+
+                    <p>Your daily collection will appear here.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-nav">
+
+        <button
+            class="nav-item active"
+            onclick="showPage('home')">
+
+            <span class="material-icons-round">dashboard</span>
+
+            <small>Home</small>
+
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showPage('history')">
+
+            <span class="material-icons-round">history</span>
+
+            <small>History</small>
+
+        </button>
+
+    </nav>
+
+</div>
+
+
+<!-- ADD RIDE MODAL -->
+
+<div class="modal" id="rideModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>Add New Ride 🚕</h2>
+
+                <p>Enter your journey details</p>
+
+            </div>
+
+            <button
+                onclick="closeRideForm()"
+                class="close-btn">
+
+                <span class="material-icons-round">close</span>
+
+            </button>
+
+        </div>
+
+
+        <form id="rideForm">
+
+            <label>Pickup Location</label>
+
+            <input
+                type="text"
+                id="pickup"
+                placeholder="Enter pickup location"
+                required
+            >
+
+
+            <label>Drop Location</label>
+
+            <input
+                type="text"
+                id="drop"
+                placeholder="Enter drop location"
+                required
+            >
+
+
+            <div class="form-row">
+
+                <div>
+
+                    <label>Date</label>
+
+                    <input
+                        type="date"
+                        id="rideDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>Time</label>
+
+                    <input
+                        type="time"
+                        id="rideTime"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- KILOMETER -->
+
+            <label>Kilometer (KM)</label>
+
+            <input
+                type="number"
+                id="kiloMeter"
+                placeholder="Enter kilometer"
+                required
+                min="0.1"
+                step="0.1"
+            >
+
+
+            <label>Ride Number</label>
+
+            <input
+                type="number"
+                id="rideNumber"
+                placeholder="Ride number"
+                required
+                min="1"
+            >
+
+
+            <label>Amount (₹)</label>
+
+            <input
+                type="number"
+                id="rideAmount"
+                placeholder="Enter amount"
+                required
+                min="0"
+                step="0.01"
+            >
+
+
+            <button
+                type="submit"
+                class="save-btn"
+                id="saveRideBtn">
+
+                <span class="material-icons-round">cloud_upload</span>
+
+                Save Ride
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
