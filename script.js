@@ -1,5 +1,4 @@
 
-
 import { db, auth } from "./firebase.js";
 
 import {
@@ -30,6 +29,7 @@ const $ = id => document.getElementById(id);
 let currentUser = null;
 let rides = [];
 let loginInProgress = false;
+let isRegistering = false;
 let databaseReady = false;
 let editingRideId = null;
 let unsubscribe = null;
@@ -101,7 +101,7 @@ function formatAmount(amount) {
 
 
 /* ==============================
-   LOGIN - ONE TIME LOGIN
+   LOGIN
 ============================== */
 
 if ($("loginForm")) {
@@ -115,7 +115,7 @@ if ($("loginForm")) {
         const email = $("loginEmail").value.trim();
         const password = $("loginPassword").value;
         const error = $("loginError");
-        const btn = document.querySelector("#loginForm .login-btn");
+        const btn = document.querySelector("#loginForm button[type='submit']");
 
         error.textContent = "";
 
@@ -133,7 +133,6 @@ if ($("loginForm")) {
 
         try {
 
-            // Always remember login in this browser
             await setPersistence(auth, browserLocalPersistence);
 
             await signInWithEmailAndPassword(
@@ -188,6 +187,9 @@ if ($("registerBtn")) {
     $("registerBtn").addEventListener("click", () => {
 
         $("loginError").textContent = "";
+        $("registerError").textContent = "";
+
+        $("loginPage").style.display = "none";
 
         $("createAccountPage").classList.add("show");
 
@@ -211,6 +213,8 @@ if ($("backToLogin")) {
 
         $("createAccountPage").classList.remove("show");
 
+        $("loginPage").style.display = "flex";
+
         $("registerError").textContent = "";
 
     });
@@ -220,6 +224,7 @@ if ($("backToLogin")) {
 
 /* ==============================
    CREATE ACCOUNT
+   REGISTER -> BACK TO LOGIN
 ============================== */
 
 if ($("registerForm")) {
@@ -233,7 +238,10 @@ if ($("registerForm")) {
         const email = $("registerEmail").value.trim();
         const password = $("registerPassword").value;
         const error = $("registerError");
-        const btn = $("registerForm").querySelector("button[type='submit']");
+
+        const btn = $("registerForm").querySelector(
+            "button[type='submit']"
+        );
 
         error.textContent = "";
 
@@ -243,11 +251,13 @@ if ($("registerForm")) {
         }
 
         if (password.length < 6) {
-            error.textContent = "Password must be at least 6 characters!";
+            error.textContent =
+                "Password must be at least 6 characters!";
             return;
         }
 
         loginInProgress = true;
+        isRegistering = true;
 
         if (btn) {
             btn.disabled = true;
@@ -256,27 +266,47 @@ if ($("registerForm")) {
 
         try {
 
-            // Keep account login persistent
             await setPersistence(auth, browserLocalPersistence);
 
+            // CREATE FIREBASE ACCOUNT
             await createUserWithEmailAndPassword(
                 auth,
                 email,
                 password
             );
 
-            error.textContent = "Account Created Successfully!";
+            // STOP AUTOMATIC LOGIN
+            await signOut(auth);
 
-            $("registerPassword").value = "";
+            // FILL LOGIN DETAILS
+            $("loginEmail").value = email;
+            $("loginPassword").value = password;
 
-            // Firebase automatically signs in after account creation.
-            // Auth listener will open Home page.
+            // CLOSE REGISTER PAGE
+            $("createAccountPage").classList.remove("show");
+
+            // SHOW LOGIN PAGE
+            $("loginPage").style.display = "flex";
+
+            document.querySelector(".app").style.display = "none";
+
+            $("loginError").textContent = "";
+            error.textContent = "";
+
+            alert(
+                "Account Created Successfully! Please Login."
+            );
 
         } catch (err) {
 
-            console.error("REGISTER ERROR:", err.code, err.message);
+            console.error(
+                "REGISTER ERROR:",
+                err.code,
+                err.message
+            );
 
             const messages = {
+
                 "auth/email-already-in-use":
                     "This Email is already registered. Please Login!",
 
@@ -287,7 +317,11 @@ if ($("registerForm")) {
                     "Password must be at least 6 characters!",
 
                 "auth/network-request-failed":
-                    "Check your internet connection!"
+                    "Check your internet connection!",
+
+                "auth/operation-not-allowed":
+                    "Email/Password login is not enabled in Firebase!"
+
             };
 
             error.textContent =
@@ -296,6 +330,7 @@ if ($("registerForm")) {
 
         } finally {
 
+            isRegistering = false;
             loginInProgress = false;
 
             if (btn) {
@@ -338,6 +373,9 @@ if ($("togglePassword")) {
 ============================== */
 
 onAuthStateChanged(auth, user => {
+
+    // Ignore authentication changes during registration
+    if (isRegistering) return;
 
     if (unsubscribe) {
         unsubscribe();
@@ -469,7 +507,11 @@ function loadDieselSettings() {
     const savedAmount = localStorage.getItem("dieselAmount");
 
     dieselMileage = Number(savedMileage) || 30;
-    dieselAmount = Number(savedAmount) || 100;
+
+    dieselAmount =
+        savedAmount !== null && savedAmount !== ""
+            ? Number(savedAmount)
+            : 100;
 
     if ($("dieselMileage")) {
         $("dieselMileage").value = dieselMileage;
@@ -492,6 +534,8 @@ window.saveDieselSettings = () => {
     const amount = Number($("dieselAmount").value);
 
     if (
+        $("dieselMileage").value === "" ||
+        $("dieselAmount").value === "" ||
         !Number.isFinite(mileage) ||
         !Number.isFinite(amount) ||
         mileage <= 0 ||
@@ -511,6 +555,9 @@ window.saveDieselSettings = () => {
     localStorage.setItem("dieselAmount", amount);
 
     renderRides();
+
+    // CLOSE SETTINGS AFTER SAVE
+    $("settingsPanel").classList.remove("show");
 
     alert("Diesel Settings Saved Successfully!");
 
@@ -638,11 +685,17 @@ function updateCalculatedKM() {
 
 
 if ($("pickupMeter")) {
-    $("pickupMeter").addEventListener("input", updateCalculatedKM);
+    $("pickupMeter").addEventListener(
+        "input",
+        updateCalculatedKM
+    );
 }
 
 if ($("dropMeter")) {
-    $("dropMeter").addEventListener("input", updateCalculatedKM);
+    $("dropMeter").addEventListener(
+        "input",
+        updateCalculatedKM
+    );
 }
 
 
@@ -676,14 +729,16 @@ if ($("rideForm")) {
             dropMeter < pickupMeter
         ) {
 
-            alert("Please enter valid Pickup Meter and Drop Meter readings!");
+            alert(
+                "Please enter valid Pickup Meter and Drop Meter readings!"
+            );
 
             return;
 
         }
 
-        // Convert meter difference into KM
-        const calculatedKM = (dropMeter - pickupMeter) / 1000;
+        const calculatedKM =
+            (dropMeter - pickupMeter) / 1000;
 
         if (calculatedKM <= 0) {
 
@@ -722,6 +777,7 @@ if ($("rideForm")) {
             !rideData.drop ||
             !rideData.date ||
             !rideData.time ||
+            !Number.isFinite(rideData.rideNo) ||
             rideData.rideNo <= 0 ||
             rideData.amount < 0 ||
             !Number.isFinite(rideData.amount)
@@ -827,8 +883,15 @@ window.editRide = id => {
 
     $("rideModal").classList.add("active");
 
-    if (ride.pickupMeter == null || ride.dropMeter == null) {
-        alert("This is an old ride record. Enter both meter readings before updating it.");
+    if (
+        ride.pickupMeter == null ||
+        ride.dropMeter == null
+    ) {
+
+        alert(
+            "This is an old ride record. Enter both meter readings before updating it."
+        );
+
     }
 
 };
@@ -985,16 +1048,17 @@ function renderRides() {
     );
 
     const totalAmount = todayRides.reduce(
-        (sum, ride) => sum + Number(ride.amount || 0),
+        (sum, ride) =>
+            sum + Number(ride.amount || 0),
         0
     );
 
     const totalKM = todayRides.reduce(
-        (sum, ride) => sum + Number(ride.km || 0),
+        (sum, ride) =>
+            sum + Number(ride.km || 0),
         0
     );
 
-    // Diesel expense calculation
     const totalExpense =
         dieselMileage > 0
             ? (totalKM / dieselMileage) * dieselAmount
@@ -1077,13 +1141,19 @@ function renderHistory() {
 
 if ($("historySearch")) {
 
-    $("historySearch").addEventListener("input", renderHistory);
+    $("historySearch").addEventListener(
+        "input",
+        renderHistory
+    );
 
 }
 
 if ($("historyDateFilter")) {
 
-    $("historyDateFilter").addEventListener("change", renderHistory);
+    $("historyDateFilter").addEventListener(
+        "change",
+        renderHistory
+    );
 
 }
 
@@ -1134,7 +1204,8 @@ window.showPage = page => {
         item.classList.remove("active");
     });
 
-    const navItems = document.querySelectorAll(".nav-item");
+    const navItems =
+        document.querySelectorAll(".nav-item");
 
     if (page === "history") {
         navItems[1]?.classList.add("active");
@@ -1222,15 +1293,43 @@ setDefaultDateTime();
 
 console.log("TSY DIARY Loaded Successfully!");
 
-// BACK BUTTON FUNCTION
+
+
+/* ==============================
+   BACK BUTTON FUNCTION
+============================== */
+
 window.goBack = function () {
 
-    const historyPage = document.getElementById("historyPage");
+    const historyPage = $("historyPage");
+    const settingsPanel = $("settingsPanel");
+    const menuDropdown = $("menuDropdown");
 
-    if (historyPage && historyPage.style.display !== "none") {
+    if (
+        historyPage &&
+        historyPage.style.display !== "none"
+    ) {
+
         showPage("home");
+
+    } else if (
+        settingsPanel &&
+        settingsPanel.classList.contains("show")
+    ) {
+
+        settingsPanel.classList.remove("show");
+
+    } else if (
+        menuDropdown &&
+        menuDropdown.classList.contains("show")
+    ) {
+
+        menuDropdown.classList.remove("show");
+
     } else {
+
         window.history.back();
+
     }
 
 };
