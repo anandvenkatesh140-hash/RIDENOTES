@@ -13,7 +13,9 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -33,6 +35,7 @@
             padding: 20px 20px 100px;
         }
 
+        /* DASHBOARD CARDS */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -81,56 +84,90 @@
             gap: 12px;
         }
 
-        .settings-row > div { min-width: 0; }
-        .settings-row input { width: 100%; }
+        .settings-row > div {
+            min-width: 0;
+        }
 
+        .settings-row input {
+            width: 100%;
+        }
+
+        /* HEADER */
         .header-actions {
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .header-actions button { cursor: pointer; }
+        .header-actions button {
+            cursor: pointer;
+        }
 
-        .download-btn, .menu-btn {
+        .download-btn,
+        .menu-btn {
             border: none;
             padding: 10px;
             border-radius: 12px;
         }
 
+        /* THREE BAR MENU */
         .menu-dropdown {
             display: none;
             position: absolute;
             right: 15px;
             top: 70px;
             z-index: 200;
-            background: white;
+            background: #000;
             min-width: 180px;
             padding: 8px;
+            border: 1px solid #333;
             border-radius: 14px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.18);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
         }
 
-        .menu-dropdown.show { display: block; }
+        .menu-dropdown.show {
+            display: block;
+        }
 
         .menu-dropdown button {
             display: flex;
             align-items: center;
             gap: 10px;
             width: 100%;
-            padding: 12px;
-            border: none;
-            background: transparent;
+            padding: 13px;
+            margin: 3px 0;
+            border: 1px solid #333;
+            background: #000;
+            color: #fff;
             text-align: left;
             cursor: pointer;
-            border-radius: 8px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
         }
 
-        .menu-dropdown button:hover { background: #f2f2f2; }
+        .menu-dropdown button .material-icons-round {
+            color: #FFD700;
+        }
 
-        .settings-panel { display: none; padding: 18px; }
-        .settings-panel.show { display: block; }
+        .menu-dropdown button:hover {
+            background: #222;
+            color: #FFD700;
+            border-color: #FFD700;
+        }
 
+        /* SETTINGS */
+        .settings-panel {
+            display: none;
+            padding: 18px;
+        }
+
+        .settings-panel.show {
+            display: block;
+        }
+
+        /* CREATE ACCOUNT */
         .create-account-page {
             display: none;
             position: fixed;
@@ -142,18 +179,52 @@
             justify-content: center;
         }
 
-        .create-account-page.show { display: flex; }
+        .create-account-page.show {
+            display: flex;
+        }
 
-        .create-account-box { width: min(100%, 420px); }
+        .create-account-box {
+            width: min(100%, 420px);
+        }
 
         .create-account-box input {
             width: 100%;
             margin: 8px 0 16px;
         }
 
-        .search-box, .search-box input { width: 100%; }
+        .search-box,
+        .search-box input {
+            width: 100%;
+        }
 
-        /* FULL WIDTH HOME BUTTON */
+        /* WELCOME SECTION */
+        .welcome {
+            margin-top: 35px;
+            position: relative;
+            padding-top: 10px;
+        }
+
+        .welcome-back-btn {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 22px;
+            background: #111;
+            color: #FFD700;
+            border: 1px solid #FFD700;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .welcome-back-btn:hover {
+            background: #FFD700;
+            color: #111;
+        }
+
+        /* BOTTOM NAV */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -180,24 +251,34 @@
             cursor: pointer;
         }
 
-        .nav-item .material-icons-round { font-size: 27px; }
+        .nav-item .material-icons-round {
+            font-size: 27px;
+        }
 
+        /* MODAL */
         .modal-content {
             width: min(92%, 500px);
             max-height: 90vh;
             overflow-y: auto;
         }
 
-        input, button { font-family: inherit; }
+        input,
+        button {
+            font-family: inherit;
+        }
 
         @media (min-width: 700px) {
-            .main-content { padding: 30px 30px 100px; }
+            .main-content {
+                padding: 30px 30px 100px;
+            }
 
             .stats-grid {
                 grid-template-columns: repeat(4, minmax(0, 1fr));
             }
 
-            .stat-card { padding: 24px 18px; }
+            .stat-card {
+                padding: 24px 18px;
+            }
         }
 
         @media (max-width: 380px) {
@@ -205,10 +286,21 @@
                 padding: 13px 13px 95px;
             }
 
-            .stats-grid { gap: 10px; }
-            .stat-card { padding: 15px 11px; }
-            .stat-card h2 { font-size: 19px; }
-            .welcome h1 { font-size: 23px; }
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px 11px;
+            }
+
+            .stat-card h2 {
+                font-size: 19px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
         }
     </style>
 </head>
@@ -224,7 +316,7 @@
         </div>
 
         <h1>Welcome Back!</h1>
-        <p class="login-subtitle">Login to your AutoTracker account</p>
+        <p class="login-subtitle">Login to your TSY DIARY account</p>
 
         <form id="loginForm">
 
@@ -314,9 +406,7 @@
             <button class="menu-btn" onclick="toggleMenu()">
                 <span class="material-icons-round">menu</span>
             </button>
-<button class="back-btn" onclick="goBack()" title="Back">
-    <span class="material-icons-round">arrow_back</span>
-</button>
+
         </div>
     </header>
 
@@ -369,9 +459,15 @@
         <section id="homePage">
 
             <section class="welcome">
+
+                <button class="welcome-back-btn" onclick="goBack()" title="Back">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+
                 <p>WELCOME BACK 👋</p>
                 <h1>Your Ride Dashboard</h1>
                 <span>Manage your daily auto rides easily.</span>
+
             </section>
 
             <section class="stats-grid">
@@ -423,9 +519,15 @@
         <section id="historyPage" style="display:none">
 
             <div class="welcome">
+
+                <button class="welcome-back-btn" onclick="goBack()" title="Back">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+
                 <p>YOUR JOURNEY RECORDS 📅</p>
                 <h1>Ride History</h1>
                 <span>Check your daily rides and collection.</span>
+
             </div>
 
             <div class="search-box">
@@ -455,64 +557,66 @@
 
     </main>
 
-<!-- ADD RIDE MODAL -->
-<div class="modal" id="rideModal">
+    <!-- ADD RIDE MODAL -->
+    <div class="modal" id="rideModal">
 
-    <div class="modal-content">
+        <div class="modal-content">
 
-        <div class="modal-header">
-            <div>
-                <h2>Add New Ride 🚕</h2>
-                <p>Enter your journey details</p>
+            <div class="modal-header">
+                <div>
+                    <h2>Add New Ride 🚕</h2>
+                    <p>Enter your journey details</p>
+                </div>
+
+                <button onclick="closeRideForm()" class="close-btn">
+                    <span class="material-icons-round">close</span>
+                </button>
             </div>
 
-            <button onclick="closeRideForm()" class="close-btn">
-                <span class="material-icons-round">close</span>
-            </button>
+            <form id="rideForm">
+
+                <label>Pickup Location</label>
+                <input type="text" id="pickup" placeholder="Enter pickup location" required>
+
+                <label>Drop Location</label>
+                <input type="text" id="drop" placeholder="Enter drop location" required>
+
+                <div class="form-row">
+
+                    <div>
+                        <label>Date</label>
+                        <input type="date" id="rideDate" required>
+                    </div>
+
+                    <div>
+                        <label>Time</label>
+                        <input type="time" id="rideTime" required>
+                    </div>
+
+                </div>
+
+                <label>Pickup Meter</label>
+                <input type="number" id="pickupMeter" placeholder="Enter pickup meter reading" required min="0" step="1">
+
+                <label>Drop Meter</label>
+                <input type="number" id="dropMeter" placeholder="Enter drop meter reading" required min="0" step="1">
+
+                <p id="calculatedKM">Distance: 0 KM</p>
+
+                <label>Ride Number</label>
+                <input type="number" id="rideNumber" placeholder="Ride number" required min="1">
+
+                <label>Amount (₹)</label>
+                <input type="number" id="rideAmount" placeholder="Enter amount" required min="0" step="0.01">
+
+                <button type="submit" class="save-btn" id="saveRideBtn">
+                    <span class="material-icons-round">cloud_upload</span>
+                    Save Ride
+                </button>
+
+            </form>
+
         </div>
-
-        <form id="rideForm">
-
-            <label>Pickup Location</label>
-            <input type="text" id="pickup" placeholder="Enter pickup location" required>
-
-            <label>Drop Location</label>
-            <input type="text" id="drop" placeholder="Enter drop location" required>
-
-            <div class="form-row">
-
-                <div>
-                    <label>Date</label>
-                    <input type="date" id="rideDate" required>
-                </div>
-
-                <div>
-                    <label>Time</label>
-                    <input type="time" id="rideTime" required>
-                </div>
-
-            </div>
-
-            <label>Pickup Meter</label>
-            <input type="number" id="pickupMeter" placeholder="Enter pickup meter reading" required min="0" step="1">
-
-            <label>Drop Meter</label>
-            <input type="number" id="dropMeter" placeholder="Enter drop meter reading" required min="0" step="1">
-
-            <p id="calculatedKM">Distance: 0 KM</p>
-
-            <label>Ride Number</label>
-            <input type="number" id="rideNumber" placeholder="Ride number" required min="1">
-
-            <label>Amount (₹)</label>
-            <input type="number" id="rideAmount" placeholder="Enter amount" required min="0" step="0.01">
-
-            <button type="submit" class="save-btn" id="saveRideBtn">
-                <span class="material-icons-round">cloud_upload</span>
-                Save Ride
-            </button>
-
-        </form>
 
     </div>
 
@@ -522,3 +626,4 @@
 
 </body>
 </html>
+
