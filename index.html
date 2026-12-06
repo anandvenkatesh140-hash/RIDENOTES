@@ -1,24 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>TSY DIARY | Auto Ride Tracker</title>
 
     <link rel="stylesheet" href="style.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -27,20 +21,10 @@
             color: #111;
         }
 
-        button, input {
-            font-family: inherit;
-        }
+        button, input { font-family: inherit; }
+        button { cursor: pointer; }
 
-        button {
-            cursor: pointer;
-        }
-
-        .app {
-            min-height: 100vh;
-            display: none;
-        }
-
-        /* LOGIN */
+        .app { min-height: 100vh; display: none; }
 
         .login-page {
             min-height: 100vh;
@@ -70,20 +54,9 @@
             margin-bottom: 20px;
         }
 
-        .login-logo span {
-            font-size: 35px;
-        }
-
-        .login-container h1 {
-            margin: 0;
-            font-size: 28px;
-            font-weight: 800;
-        }
-
-        .login-subtitle {
-            color: #777;
-            margin-bottom: 25px;
-        }
+        .login-logo span { font-size: 35px; }
+        .login-container h1 { margin: 0; font-size: 28px; font-weight: 800; }
+        .login-subtitle { color: #777; margin-bottom: 25px; }
 
         .login-container label,
         .create-account-box label {
@@ -112,9 +85,7 @@
             font-size: 14px;
         }
 
-        .login-input span {
-            color: #777;
-        }
+        .login-input span { color: #777; }
 
         .login-options {
             display: flex;
@@ -155,20 +126,8 @@
             gap: 8px;
         }
 
-        .login-error {
-            color: #dc2626;
-            font-size: 13px;
-            margin-top: 12px;
-        }
-
-        .login-footer {
-            text-align: center;
-            color: #888;
-            font-size: 12px;
-            margin-top: 25px;
-        }
-
-        /* CREATE ACCOUNT */
+        .login-error { color: #dc2626; font-size: 13px; margin-top: 12px; }
+        .login-footer { text-align: center; color: #888; font-size: 12px; margin-top: 25px; }
 
         .create-account-page {
             display: none;
@@ -181,9 +140,7 @@
             padding: 20px;
         }
 
-        .create-account-page.show {
-            display: flex;
-        }
+        .create-account-page.show { display: flex; }
 
         .create-account-box {
             background: #fff;
@@ -193,9 +150,7 @@
             padding: 28px;
         }
 
-        .create-account-box h1 {
-            margin-top: 0;
-        }
+        .create-account-box h1 { margin-top: 0; }
 
         .create-account-box input {
             width: 100%;
@@ -215,8 +170,6 @@
             font-weight: 700;
         }
 
-        /* HEADER */
-
         .top-header {
             height: 75px;
             background: #111;
@@ -231,11 +184,7 @@
             z-index: 100;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .brand { display: flex; align-items: center; gap: 12px; }
 
         .brand-icon {
             width: 45px;
@@ -248,27 +197,10 @@
             justify-content: center;
         }
 
-        .brand-icon span {
-            font-size: 28px;
-        }
-
-        .brand h2 {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 800;
-        }
-
-        .brand p {
-            margin: 4px 0 0;
-            font-size: 9px;
-            color: #FFD700;
-            letter-spacing: 1px;
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 9px;
-        }
+        .brand-icon span { font-size: 28px; }
+        .brand h2 { margin: 0; font-size: 18px; font-weight: 800; }
+        .brand p { margin: 4px 0 0; font-size: 9px; color: #FFD700; letter-spacing: 1px; }
+        .header-actions { display: flex; gap: 9px; }
 
         .header-actions button {
             width: 40px;
@@ -278,8 +210,6 @@
             border: 1px solid #444;
             border-radius: 10px;
         }
-
-        /* MENU */
 
         .menu-dropdown {
             display: none;
@@ -294,9 +224,7 @@
             padding: 8px;
         }
 
-        .menu-dropdown.show {
-            display: block;
-        }
+        .menu-dropdown.show { display: block; }
 
         .menu-dropdown button {
             display: flex;
@@ -313,16 +241,8 @@
             border-radius: 8px;
         }
 
-        .menu-dropdown button:hover {
-            background: #292929;
-            color: #FFD700;
-        }
-
-        .menu-dropdown .material-icons-round {
-            color: #FFD700;
-        }
-
-        /* MAIN */
+        .menu-dropdown button:hover { background: #292929; color: #FFD700; }
+        .menu-dropdown .material-icons-round { color: #FFD700; }
 
         .main-content {
             max-width: 1150px;
@@ -330,9 +250,7 @@
             padding: 25px 20px 100px;
         }
 
-        .welcome {
-            margin: 20px 0 25px;
-        }
+        .welcome { margin: 20px 0 25px; }
 
         .welcome-back-btn {
             width: 40px;
@@ -351,18 +269,8 @@
             letter-spacing: 1px;
         }
 
-        .welcome h1 {
-            margin: 5px 0;
-            font-size: 28px;
-            font-weight: 800;
-        }
-
-        .welcome span {
-            color: #777;
-            font-size: 13px;
-        }
-
-        /* DASHBOARD */
+        .welcome h1 { margin: 5px 0; font-size: 28px; font-weight: 800; }
+        .welcome span { color: #777; font-size: 13px; }
 
         .stats-grid {
             display: grid;
@@ -391,20 +299,8 @@
             margin-bottom: 13px;
         }
 
-        .stat-card p {
-            margin: 0;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .stat-card h2 {
-            font-size: 24px;
-            font-weight: 800;
-            margin: 8px 0 0;
-            overflow-wrap: anywhere;
-        }
-
-        /* BUTTONS */
+        .stat-card p { margin: 0; font-size: 12px; font-weight: 700; }
+        .stat-card h2 { font-size: 24px; font-weight: 800; margin: 8px 0 0; overflow-wrap: anywhere; }
 
         .add-ride-btn {
             width: 100%;
@@ -421,12 +317,7 @@
             gap: 10px;
         }
 
-        .add-ride-btn:hover {
-            background: #FFD700;
-            color: #111;
-        }
-
-        /* SETTINGS */
+        .add-ride-btn:hover { background: #FFD700; color: #111; }
 
         .settings-panel {
             display: none;
@@ -438,24 +329,13 @@
             border-radius: 15px;
         }
 
-        .settings-panel.show {
-            display: block;
-        }
-
-        .settings-panel h3 {
-            margin-top: 0;
-        }
+        .settings-panel.show { display: block; }
+        .settings-panel h3 { margin-top: 0; }
 
         .settings-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
-        }
-
-        /* FORM INPUTS */
-
-        input {
-            font-family: inherit;
         }
 
         .form-control {
@@ -491,11 +371,7 @@
             font-weight: 800;
         }
 
-        /* HISTORY */
-
-        #historyPage {
-            display: none;
-        }
+        #historyPage, #todayRidesPage { display: none; }
 
         .search-box {
             display: flex;
@@ -508,9 +384,7 @@
             margin-bottom: 12px;
         }
 
-        .search-box span {
-            color: #888;
-        }
+        .search-box span { color: #888; }
 
         .search-box input {
             width: 100%;
@@ -531,8 +405,6 @@
             margin-bottom: 18px;
         }
 
-        /* RIDE CARD */
-
         .ride-card {
             background: #fff;
             border: 1px solid #ddd;
@@ -551,15 +423,8 @@
             border-bottom: 1px solid #eee;
         }
 
-        .ride-card-header h3 {
-            font-size: 16px;
-            margin: 0;
-        }
-
-        .ride-card-header strong {
-            color: #8a6d00;
-            font-size: 18px;
-        }
+        .ride-card-header h3 { font-size: 16px; margin: 0; }
+        .ride-card-header strong { color: #8a6d00; font-size: 18px; }
 
         .ride-details {
             display: grid;
@@ -575,16 +440,8 @@
             overflow-wrap: anywhere;
         }
 
-        .ride-details strong {
-            color: #111;
-        }
-
-        .ride-actions {
-            display: flex;
-            gap: 10px;
-            border-top: 1px solid #eee;
-            padding-top: 12px;
-        }
+        .ride-details strong { color: #111; }
+        .ride-actions { display: flex; gap: 10px; border-top: 1px solid #eee; padding-top: 12px; }
 
         .edit-btn, .delete-btn {
             flex: 1;
@@ -593,17 +450,8 @@
             font-weight: 700;
         }
 
-        .edit-btn {
-            background: #fff4b8;
-            border: 1px solid #d3ae00;
-            color: #111;
-        }
-
-        .delete-btn {
-            background: #fff;
-            border: 1px solid #dc2626;
-            color: #dc2626;
-        }
+        .edit-btn { background: #fff4b8; border: 1px solid #d3ae00; color: #111; }
+        .delete-btn { background: #fff; border: 1px solid #dc2626; color: #dc2626; }
 
         .empty-state {
             text-align: center;
@@ -613,21 +461,9 @@
             border: 1px dashed #ccc;
         }
 
-        .empty-state span {
-            font-size: 40px;
-            color: #aaa;
-        }
-
-        .empty-state h3 {
-            margin-bottom: 5px;
-        }
-
-        .empty-state p {
-            color: #888;
-            font-size: 13px;
-        }
-
-        /* MODAL */
+        .empty-state span { font-size: 40px; color: #aaa; }
+        .empty-state h3 { margin-bottom: 5px; }
+        .empty-state p { color: #888; font-size: 13px; }
 
         .modal {
             display: none;
@@ -640,9 +476,7 @@
             padding: 15px;
         }
 
-        .modal.active {
-            display: flex;
-        }
+        .modal.active { display: flex; }
 
         .modal-content {
             width: 100%;
@@ -661,16 +495,8 @@
             margin-bottom: 20px;
         }
 
-        .modal-header h2 {
-            font-size: 21px;
-            margin: 0;
-        }
-
-        .modal-header p {
-            color: #888;
-            font-size: 12px;
-            margin: 5px 0 0;
-        }
+        .modal-header h2 { font-size: 21px; margin: 0; }
+        .modal-header p { color: #888; font-size: 12px; margin: 5px 0 0; }
 
         .close-btn {
             width: 35px;
@@ -698,9 +524,7 @@
             font-size: 14px;
         }
 
-        #rideForm input:focus {
-            border-color: #d3aa00;
-        }
+        #rideForm input:focus { border-color: #d3aa00; }
 
         .form-row {
             display: grid;
@@ -717,11 +541,7 @@
             text-align: center;
         }
 
-        .distance-result span {
-            font-size: 18px;
-            font-weight: 800;
-            color: #111;
-        }
+        .distance-result span { font-size: 18px; font-weight: 800; color: #111; }
 
         .save-btn {
             width: 100%;
@@ -735,12 +555,7 @@
             font-weight: 800;
         }
 
-        .save-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        /* BOTTOM NAV */
+        .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .bottom-nav {
             position: fixed;
@@ -766,46 +581,19 @@
             font-weight: 800;
         }
 
-        .nav-item.active {
-            background: #292400;
-        }
-
-        /* RESPONSIVE */
+        .nav-item.active { background: #292400; }
 
         @media (max-width: 700px) {
-            .stats-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .stat-card {
-                padding: 15px;
-            }
-
-            .stat-card h2 {
-                font-size: 20px;
-            }
-
-            .main-content {
-                padding: 15px 14px 100px;
-            }
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stat-card { padding: 15px; }
+            .stat-card h2 { font-size: 20px; }
+            .main-content { padding: 15px 14px 100px; }
         }
 
         @media (max-width: 380px) {
-            .ride-details {
-                grid-template-columns: 1fr;
-            }
-
-            .settings-row {
-                grid-template-columns: 1fr;
-            }
-
-            .brand h2 {
-                font-size: 15px;
-            }
-
-            .welcome h1 {
-                font-size: 23px;
-            }
+            .ride-details, .settings-row { grid-template-columns: 1fr; }
+            .brand h2 { font-size: 15px; }
+            .welcome h1 { font-size: 23px; }
         }
     </style>
 </head>
@@ -813,9 +601,7 @@
 <body>
 
     <!-- LOGIN PAGE -->
-
     <section id="loginPage" class="login-page">
-
         <div class="login-container">
 
             <div class="login-logo">
@@ -826,37 +612,25 @@
             <p class="login-subtitle">Login to your TSY DIARY account</p>
 
             <form id="loginForm">
-
                 <label>Email Address</label>
-
                 <div class="login-input">
                     <span class="material-icons-round">email</span>
-                    <input type="email" id="loginEmail"
-                        placeholder="Enter your email" required>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
                 </div>
 
                 <label>Password</label>
-
                 <div class="login-input">
                     <span class="material-icons-round">lock</span>
-                    <input type="password" id="loginPassword"
-                        placeholder="Enter your password" required>
-
-                    <span class="material-icons-round password-toggle"
-                        id="togglePassword">visibility</span>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <span class="material-icons-round password-toggle" id="togglePassword">visibility</span>
                 </div>
 
                 <div class="login-options">
-
                     <label class="remember-label">
                         <input type="checkbox" id="rememberMe">
                         Remember Me
                     </label>
-
-                    <button type="button" id="registerBtn">
-                        Create Account
-                    </button>
-
+                    <button type="button" id="registerBtn">Create Account</button>
                 </div>
 
                 <button type="submit" class="login-btn">
@@ -865,501 +639,258 @@
                 </button>
 
                 <p id="loginError" class="login-error"></p>
-
             </form>
 
             <p class="login-footer">Personal Ride Manager 🚕</p>
-
         </div>
-
     </section>
 
-
     <!-- CREATE ACCOUNT -->
-
     <section id="createAccountPage" class="create-account-page">
-
         <div class="create-account-box">
-
             <h1>Create Account</h1>
             <p>Create your TSY DIARY account.</p>
 
             <form id="registerForm">
-
                 <label>Email Address</label>
-                <input type="email" id="registerEmail"
-                    placeholder="Enter Email" required>
+                <input type="email" id="registerEmail" placeholder="Enter Email" required>
 
                 <label>Password</label>
-                <input type="password" id="registerPassword"
-                    placeholder="Create Password" minlength="6" required>
+                <input type="password" id="registerPassword" placeholder="Create Password" minlength="6" required>
 
-                <button type="submit" class="login-btn">
-                    Create Account
-                </button>
-
+                <button type="submit" class="login-btn">Create Account</button>
                 <p id="registerError" class="login-error"></p>
-
             </form>
 
-            <button type="button" id="backToLogin"
-                class="back-login-btn">
-                Back to Login
-            </button>
-
+            <button type="button" id="backToLogin" class="back-login-btn">Back to Login</button>
         </div>
-
     </section>
 
-
     <!-- MAIN APP -->
-
     <div class="app">
 
-        <!-- HEADER -->
-
         <header class="top-header">
-
             <div class="brand">
-
                 <div class="brand-icon">
                     <span class="material-icons-round">local_taxi</span>
                 </div>
-
                 <div>
                     <h2>TSY DIARY</h2>
                     <p>YOUR DAILY RIDE REGISTER</p>
                 </div>
-
             </div>
 
             <div class="header-actions">
-
                 <button onclick="downloadRides()" title="Download">
                     <span class="material-icons-round">download</span>
                 </button>
-
                 <button onclick="toggleMenu()" title="Menu">
                     <span class="material-icons-round">menu</span>
                 </button>
-
             </div>
-
         </header>
 
-
         <!-- MENU -->
-
         <div id="menuDropdown" class="menu-dropdown">
-
             <button onclick="showPage('home'); toggleMenu();">
-                <span class="material-icons-round">home</span>
-                Home
+                <span class="material-icons-round">home</span> Home
             </button>
-
+            <button onclick="showPage('today'); toggleMenu();">
+                <span class="material-icons-round">today</span> Today's Rides
+            </button>
             <button onclick="showPage('history'); toggleMenu();">
-                <span class="material-icons-round">history</span>
-                History
+                <span class="material-icons-round">history</span> History
             </button>
-
             <button onclick="toggleSettings(); toggleMenu();">
-                <span class="material-icons-round">settings</span>
-                Settings
+                <span class="material-icons-round">settings</span> Settings
             </button>
-
             <button onclick="logout()">
-                <span class="material-icons-round">logout</span>
-                Logout
+                <span class="material-icons-round">logout</span> Logout
             </button>
-
         </div>
 
-
         <!-- SETTINGS -->
-
         <section id="settingsPanel" class="settings-panel">
-
             <h3>⚙️ Diesel Settings</h3>
 
             <div class="settings-row">
-
                 <div>
                     <label>Diesel Mileage (KM)</label>
-                    <input class="form-control" type="number"
-                        id="dieselMileage" min="0.1" step="0.1">
+                    <input class="form-control" type="number" id="dieselMileage" min="0.1" step="0.1">
                 </div>
-
                 <div>
                     <label>Diesel Amount (₹)</label>
-                    <input class="form-control" type="number"
-                        id="dieselAmount" min="0" step="0.01">
+                    <input class="form-control" type="number" id="dieselAmount" min="0" step="0.01">
                 </div>
-
             </div>
 
-            <button class="settings-save-btn"
-                onclick="saveDieselSettings()">
-                Save Settings
-            </button>
-
+            <button class="settings-save-btn" onclick="saveDieselSettings()">Save Settings</button>
         </section>
-
-
-        <!-- MAIN CONTENT -->
 
         <main class="main-content">
 
-
             <!-- HOME PAGE -->
-
             <section id="homePage">
-
                 <section class="welcome">
-
-                    <button class="welcome-back-btn"
-                        onclick="goBack()">
+                    <button class="welcome-back-btn" onclick="goBack()">
                         <span class="material-icons-round">arrow_back</span>
                     </button>
-
                     <p>WELCOME BACK 👋</p>
-
                     <h1>Your Ride Dashboard</h1>
-
                     <span>Manage your daily auto rides easily.</span>
-
                 </section>
-
-
-                <!-- DASHBOARD CARDS -->
 
                 <section class="stats-grid">
 
-                    <div class="stat-card"
-                        onclick="showPage('history')">
-
+                    <div class="stat-card" onclick="showPage('today')" role="button">
                         <div class="stat-icon">
-                            <span class="material-icons-round">
-                                directions_car
-                            </span>
+                            <span class="material-icons-round">directions_car</span>
                         </div>
-
                         <p>Today's Rides</p>
                         <h2 id="totalRides">0</h2>
-
                     </div>
 
-
                     <div class="stat-card">
-
                         <div class="stat-icon">
-                            <span class="material-icons-round">
-                                payments
-                            </span>
+                            <span class="material-icons-round">payments</span>
                         </div>
-
                         <p>Today's Amount</p>
                         <h2 id="totalAmount">₹0</h2>
-
                     </div>
 
-
                     <div class="stat-card">
-
                         <div class="stat-icon">
-                            <span class="material-icons-round">
-                                local_gas_station
-                            </span>
+                            <span class="material-icons-round">local_gas_station</span>
                         </div>
-
                         <p>Today's Expense</p>
                         <h2 id="totalExpense">₹0</h2>
-
                     </div>
-
 
                     <div class="stat-card">
-
                         <div class="stat-icon">
-                            <span class="material-icons-round">
-                                trending_up
-                            </span>
+                            <span class="material-icons-round">trending_up</span>
                         </div>
-
                         <p>Today's Profit</p>
                         <h2 id="totalProfit">₹0</h2>
-
                     </div>
 
                 </section>
-
-
-                <!-- ADD RIDE -->
 
                 <section class="quick-actions">
-
-                    <button class="add-ride-btn"
-                        onclick="openRideForm()">
-
-                        <span class="material-icons-round">
-                            add_circle
-                        </span>
-
+                    <button class="add-ride-btn" onclick="openRideForm()">
+                        <span class="material-icons-round">add_circle</span>
                         Add New Ride
-
                     </button>
-
                 </section>
-
             </section>
 
-
-            <!-- HISTORY PAGE -->
-
-            <section id="historyPage">
-
+            <!-- TODAY RIDES PAGE -->
+            <section id="todayRidesPage">
                 <section class="welcome">
-
-                    <button class="welcome-back-btn"
-                        onclick="goBack()">
+                    <button class="welcome-back-btn" onclick="goBack()">
                         <span class="material-icons-round">arrow_back</span>
                     </button>
-
-                    <p>YOUR JOURNEY RECORDS 📅</p>
-
-                    <h1>Ride History</h1>
-
-                    <span>Check your daily rides and collection.</span>
-
+                    <p>TODAY'S JOURNEY 🚕</p>
+                    <h1>Today's Rides</h1>
+                    <span>Only today's rides will appear here.</span>
                 </section>
 
+                <div id="todayRidesList"></div>
+            </section>
+
+            <!-- HISTORY PAGE -->
+            <section id="historyPage">
+                <section class="welcome">
+                    <button class="welcome-back-btn" onclick="goBack()">
+                        <span class="material-icons-round">arrow_back</span>
+                    </button>
+                    <p>YOUR JOURNEY RECORDS 📅</p>
+                    <h1>Ride History</h1>
+                    <span>Yesterday and older rides only.</span>
+                </section>
 
                 <div class="search-box">
-
                     <span class="material-icons-round">search</span>
-
-                    <input type="text" id="historySearch"
-                        placeholder="Search pickup or drop location...">
-
+                    <input type="text" id="historySearch" placeholder="Search pickup or drop location...">
                 </div>
-
 
                 <div class="search-box">
-
-                    <span class="material-icons-round">
-                        calendar_month
-                    </span>
-
+                    <span class="material-icons-round">calendar_month</span>
                     <input type="date" id="historyDateFilter">
-
                 </div>
 
-
-                <button class="clear-filter-btn"
-                    onclick="clearHistoryFilter()">
-                    Show All Days
-                </button>
-
+                <button class="clear-filter-btn" onclick="clearHistoryFilter()">Show All Days</button>
 
                 <div id="dailyHistoryList">
-
                     <div class="empty-state">
-
-                        <span class="material-icons-round">
-                            history
-                        </span>
-
+                        <span class="material-icons-round">history</span>
                         <h3>No History Yet</h3>
-
-                        <p>Your daily rides will appear here.</p>
-
+                        <p>Your old rides will appear here.</p>
                     </div>
-
                 </div>
-
             </section>
 
         </main>
 
-
         <!-- ADD / EDIT RIDE MODAL -->
-
         <div class="modal" id="rideModal">
-
             <div class="modal-content">
 
                 <div class="modal-header">
-
                     <div>
                         <h2>Add New Ride 🚕</h2>
                         <p>Enter your journey details</p>
                     </div>
-
-                    <button type="button"
-                        class="close-btn"
-                        onclick="closeRideForm()">
-                        ✕
-                    </button>
-
+                    <button type="button" class="close-btn" onclick="closeRideForm()">✕</button>
                 </div>
-
 
                 <form id="rideForm">
 
-
-                    <!-- PICKUP LOCATION -->
-
                     <label>Pickup Location</label>
-
-                    <input
-                        type="text"
-                        id="pickupLocation"
-                        placeholder="Enter pickup location"
-                        autocomplete="off"
-                        required
-                    >
-
-
-                    <!-- DROP LOCATION -->
+                    <input type="text" id="pickupLocation" placeholder="Enter pickup location" autocomplete="off" required>
 
                     <label>Drop Location</label>
-
-                    <input
-                        type="text"
-                        id="dropLocation"
-                        placeholder="Enter drop location"
-                        autocomplete="off"
-                        required
-                    >
-
-
-                    <!-- PICKUP KM -->
+                    <input type="text" id="dropLocation" placeholder="Enter drop location" autocomplete="off" required>
 
                     <label>Pickup KM</label>
-
-                    <input
-                        type="number"
-                        id="pickup"
-                        placeholder="Enter starting KM"
-                        min="0"
-                        step="0.01"
-                        required
-                    >
-
-
-                    <!-- DROP KM -->
+                    <input type="number" id="pickup" placeholder="Enter starting KM" min="0" step="0.01" required>
 
                     <label>Drop KM</label>
-
-                    <input
-                        type="number"
-                        id="drop"
-                        placeholder="Enter ending KM"
-                        min="0"
-                        step="0.01"
-                        required
-                    >
-
-
-                    <!-- LIVE DISTANCE -->
+                    <input type="number" id="drop" placeholder="Enter ending KM" min="0" step="0.01" required>
 
                     <div class="distance-result">
-
-                        <span id="calculatedKM" aria-live="polite">
-                            Distance: 0 KM
-                        </span>
-
+                        <span id="calculatedKM" aria-live="polite">Distance: 0 KM</span>
                     </div>
-
-
-                    <!-- DATE AND TIME -->
 
                     <div class="form-row">
-
                         <div>
-
                             <label>Date</label>
-
-                            <input
-                                type="date"
-                                id="rideDate"
-                                required
-                            >
-
+                            <input type="date" id="rideDate" required>
                         </div>
-
                         <div>
-
                             <label>Time</label>
-
-                            <input
-                                type="time"
-                                id="rideTime"
-                                required
-                            >
-
+                            <input type="time" id="rideTime" required>
                         </div>
-
                     </div>
 
-
-                    <!-- RIDE NUMBER -->
-
                     <label>Ride Number</label>
-
-                    <input
-                        type="number"
-                        id="rideNumber"
-                        placeholder="Enter ride number"
-                        min="1"
-                        required
-                    >
-
-
-                    <!-- AMOUNT -->
+                    <input type="number" id="rideNumber" placeholder="Enter ride number" min="1" required>
 
                     <label>Amount (₹)</label>
+                    <input type="number" id="rideAmount" placeholder="Enter ride amount" min="0" step="0.01" required>
 
-                    <input
-                        type="number"
-                        id="rideAmount"
-                        placeholder="Enter ride amount"
-                        min="0"
-                        step="0.01"
-                        required
-                    >
-
-
-                    <!-- SAVE BUTTON -->
-
-                    <button
-                        type="submit"
-                        class="save-btn"
-                        id="saveRideBtn"
-                    >
-
-                        <span class="material-icons-round">
-                            cloud_upload
-                        </span>
-
+                    <button type="submit" class="save-btn" id="saveRideBtn">
+                        <span class="material-icons-round">cloud_upload</span>
                         Save Ride
-
                     </button>
 
                 </form>
-
             </div>
-
         </div>
 
+    </div>
 
-
-
-
-    
-
-
-    <!-- LIVE DISTANCE CALCULATION -->
-
+    <!-- LIVE DISTANCE PREVIEW -->
     <script>
         document.addEventListener("DOMContentLoaded", function () {
 
@@ -1380,37 +911,25 @@
                 const pickupKM = Number(pickupText);
                 const dropKM = Number(dropText);
 
-                if (
-                    !Number.isFinite(pickupKM) ||
-                    !Number.isFinite(dropKM)
-                ) {
+                if (!Number.isFinite(pickupKM) || !Number.isFinite(dropKM)) {
                     output.textContent = "Enter valid KM values";
                     return;
                 }
 
                 if (dropKM < pickupKM) {
-                    output.textContent =
-                        "Drop KM must be greater than Pickup KM";
+                    output.textContent = "Drop KM must be greater than Pickup KM";
                     return;
                 }
 
-                const distance = dropKM - pickupKM;
-
-                output.textContent =
-                    "Distance: " + distance.toFixed(2) + " KM";
+                output.textContent = "Distance: " + (dropKM - pickupKM).toFixed(2) + " KM";
             }
 
             pickupInput.addEventListener("input", calculatePreview);
             dropInput.addEventListener("input", calculatePreview);
-
         });
     </script>
-
-
-    <!-- MAIN JAVASCRIPT -->
 
     <script type="module" src="script.js"></script>
 
 </body>
-
 </html>
