@@ -20,9 +20,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 
-/* ==============================
-   VARIABLES
-============================== */
+/* VARIABLES */
 
 const $ = id => document.getElementById(id);
 
@@ -38,9 +36,7 @@ let dieselMileage = 30;
 let dieselAmount = 100;
 
 
-/* ==============================
-   DATE AND TIME
-============================== */
+/* DATE AND TIME */
 
 function getToday() {
     const d = new Date();
@@ -74,9 +70,44 @@ function setDefaultDateTime() {
 }
 
 
-/* ==============================
-   HTML ESCAPE
-============================== */
+/* AUTOMATIC MIDNIGHT REFRESH */
+
+let midnightTimer = null;
+
+function scheduleMidnightRefresh() {
+
+    if (midnightTimer) {
+        clearTimeout(midnightTimer);
+    }
+
+    const now = new Date();
+
+    const tomorrow = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 2
+    );
+
+    const delay = tomorrow.getTime() - now.getTime();
+
+    midnightTimer = setTimeout(() => {
+
+        // New day dashboard calculation
+        renderRides();
+
+        // Set new date for next ride
+        setDefaultDateTime();
+
+        // Schedule next midnight
+        scheduleMidnightRefresh();
+
+    }, delay);
+
+}
+
+
+/* HTML ESCAPE */
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -89,9 +120,7 @@ function escapeHTML(value) {
 }
 
 
-/* ==============================
-   CURRENCY
-============================== */
+/* CURRENCY */
 
 function formatAmount(amount) {
     return Number(amount || 0).toLocaleString("en-IN", {
@@ -100,9 +129,7 @@ function formatAmount(amount) {
 }
 
 
-/* ==============================
-   LOGIN
-============================== */
+/* LOGIN */
 
 if ($("loginForm")) {
 
@@ -115,7 +142,10 @@ if ($("loginForm")) {
         const email = $("loginEmail").value.trim();
         const password = $("loginPassword").value;
         const error = $("loginError");
-        const btn = document.querySelector("#loginForm button[type='submit']");
+
+        const btn = document.querySelector(
+            "#loginForm button[type='submit']"
+        );
 
         error.textContent = "";
 
@@ -178,9 +208,7 @@ if ($("loginForm")) {
 }
 
 
-/* ==============================
-   OPEN CREATE ACCOUNT PAGE
-============================== */
+/* OPEN CREATE ACCOUNT */
 
 if ($("registerBtn")) {
 
@@ -203,9 +231,7 @@ if ($("registerBtn")) {
 }
 
 
-/* ==============================
-   BACK TO LOGIN
-============================== */
+/* BACK TO LOGIN */
 
 if ($("backToLogin")) {
 
@@ -222,10 +248,7 @@ if ($("backToLogin")) {
 }
 
 
-/* ==============================
-   CREATE ACCOUNT
-   REGISTER -> BACK TO LOGIN
-============================== */
+/* CREATE ACCOUNT */
 
 if ($("registerForm")) {
 
@@ -268,45 +291,34 @@ if ($("registerForm")) {
 
             await setPersistence(auth, browserLocalPersistence);
 
-            // CREATE FIREBASE ACCOUNT
             await createUserWithEmailAndPassword(
                 auth,
                 email,
                 password
             );
 
-            // STOP AUTOMATIC LOGIN
             await signOut(auth);
 
-            // FILL LOGIN DETAILS
             $("loginEmail").value = email;
             $("loginPassword").value = password;
 
-            // CLOSE REGISTER PAGE
             $("createAccountPage").classList.remove("show");
 
-            // SHOW LOGIN PAGE
             $("loginPage").style.display = "flex";
 
-            document.querySelector(".app").style.display = "none";
+            const app = document.querySelector(".app");
+            if (app) app.style.display = "none";
 
             $("loginError").textContent = "";
             error.textContent = "";
 
-            alert(
-                "Account Created Successfully! Please Login."
-            );
+            alert("Account Created Successfully! Please Login.");
 
         } catch (err) {
 
-            console.error(
-                "REGISTER ERROR:",
-                err.code,
-                err.message
-            );
+            console.error("REGISTER ERROR:", err.code, err.message);
 
             const messages = {
-
                 "auth/email-already-in-use":
                     "This Email is already registered. Please Login!",
 
@@ -321,7 +333,6 @@ if ($("registerForm")) {
 
                 "auth/operation-not-allowed":
                     "Email/Password login is not enabled in Firebase!"
-
             };
 
             error.textContent =
@@ -345,9 +356,7 @@ if ($("registerForm")) {
 }
 
 
-/* ==============================
-   PASSWORD SHOW / HIDE
-============================== */
+/* PASSWORD SHOW / HIDE */
 
 if ($("togglePassword")) {
 
@@ -368,13 +377,10 @@ if ($("togglePassword")) {
 }
 
 
-/* ==============================
-   AUTHENTICATION
-============================== */
+/* AUTHENTICATION */
 
 onAuthStateChanged(auth, user => {
 
-    // Ignore authentication changes during registration
     if (isRegistering) return;
 
     if (unsubscribe) {
@@ -393,7 +399,8 @@ onAuthStateChanged(auth, user => {
 
         $("createAccountPage")?.classList.remove("show");
 
-        document.querySelector(".app").style.display = "block";
+        const app = document.querySelector(".app");
+        if (app) app.style.display = "block";
 
         console.log("Login Success:", user.email);
 
@@ -416,11 +423,13 @@ onAuthStateChanged(auth, user => {
 
                 rides.sort(
                     (a, b) =>
-                        (b.createdAt || 0) -
-                        (a.createdAt || 0)
+                        (b.createdAt || b.updatedAt || 0) -
+                        (a.createdAt || a.updatedAt || 0)
                 );
 
                 databaseReady = true;
+
+                setupLastUsedLocations();
 
                 renderRides();
 
@@ -435,6 +444,7 @@ onAuthStateChanged(auth, user => {
                 alert("Database Error: " + error.message);
 
             }
+
         );
 
     } else {
@@ -443,7 +453,8 @@ onAuthStateChanged(auth, user => {
 
         $("createAccountPage")?.classList.remove("show");
 
-        document.querySelector(".app").style.display = "none";
+        const app = document.querySelector(".app");
+        if (app) app.style.display = "none";
 
         renderRides();
 
@@ -452,9 +463,7 @@ onAuthStateChanged(auth, user => {
 });
 
 
-/* ==============================
-   LOGOUT
-============================== */
+/* LOGOUT */
 
 window.logout = async () => {
 
@@ -475,31 +484,21 @@ window.logout = async () => {
 };
 
 
-/* ==============================
-   MENU
-============================== */
+/* MENU */
 
 window.toggleMenu = () => {
-
     $("menuDropdown")?.classList.toggle("show");
-
 };
 
 
-/* ==============================
-   SETTINGS PANEL
-============================== */
+/* SETTINGS PANEL */
 
 window.toggleSettings = () => {
-
     $("settingsPanel")?.classList.toggle("show");
-
 };
 
 
-/* ==============================
-   LOAD DIESEL SETTINGS
-============================== */
+/* LOAD DIESEL SETTINGS */
 
 function loadDieselSettings() {
 
@@ -524,9 +523,7 @@ function loadDieselSettings() {
 }
 
 
-/* ==============================
-   SAVE DIESEL SETTINGS
-============================== */
+/* SAVE DIESEL SETTINGS */
 
 window.saveDieselSettings = () => {
 
@@ -556,7 +553,6 @@ window.saveDieselSettings = () => {
 
     renderRides();
 
-    // CLOSE SETTINGS AFTER SAVE
     $("settingsPanel").classList.remove("show");
 
     alert("Diesel Settings Saved Successfully!");
@@ -564,9 +560,63 @@ window.saveDieselSettings = () => {
 };
 
 
-/* ==============================
-   OPEN RIDE FORM
-============================== */
+/* LAST USED LOCATION SUGGESTIONS */
+
+function setupLastUsedLocations() {
+
+    const pickupInput = $("pickupLocation");
+    const dropInput = $("dropLocation");
+
+    if (!pickupInput || !dropInput) return;
+
+    let pickupList = $("pickupLocationList");
+    let dropList = $("dropLocationList");
+
+    if (!pickupList) {
+        pickupList = document.createElement("datalist");
+        pickupList.id = "pickupLocationList";
+        document.body.appendChild(pickupList);
+    }
+
+    if (!dropList) {
+        dropList = document.createElement("datalist");
+        dropList.id = "dropLocationList";
+        document.body.appendChild(dropList);
+    }
+
+    pickupInput.setAttribute("list", "pickupLocationList");
+    dropInput.setAttribute("list", "dropLocationList");
+
+    const pickupLocations = [
+        ...new Set(
+            rides
+                .map(ride => ride.pickupLocation)
+                .filter(Boolean)
+        )
+    ];
+
+    const dropLocations = [
+        ...new Set(
+            rides
+                .map(ride => ride.dropLocation)
+                .filter(Boolean)
+        )
+    ];
+
+    pickupList.innerHTML = pickupLocations
+        .map(location =>
+            `<option value="${escapeHTML(location)}"></option>`
+        ).join("");
+
+    dropList.innerHTML = dropLocations
+        .map(location =>
+            `<option value="${escapeHTML(location)}"></option>`
+        ).join("");
+
+}
+
+
+/* OPEN RIDE FORM */
 
 window.openRideForm = () => {
 
@@ -584,10 +634,7 @@ window.openRideForm = () => {
 
     setDefaultDateTime();
 
-    $("pickupMeter").value = "";
-    $("dropMeter").value = "";
-
-    updateCalculatedKM();
+    setupLastUsedLocations();
 
     const nextNumber =
         Math.max(
@@ -597,111 +644,33 @@ window.openRideForm = () => {
 
     $("rideNumber").value = nextNumber;
 
-    document.querySelector(".modal-header h2").textContent =
-        "Add New Ride 🚕";
+    const modalHeading = document.querySelector(".modal-header h2");
+    if (modalHeading) modalHeading.textContent = "Add New Ride 🚕";
 
-    $("saveRideBtn").innerHTML =
-        '<span class="material-icons-round">cloud_upload</span> Save Ride';
+    if ($("saveRideBtn")) {
+        $("saveRideBtn").innerHTML =
+            '<span class="material-icons-round">cloud_upload</span> Save Ride';
+    }
 
-    $("rideModal").classList.add("active");
+    $("rideModal")?.classList.add("active");
 
 };
 
 
-/* ==============================
-   CLOSE RIDE FORM
-============================== */
+/* CLOSE RIDE FORM */
 
 window.closeRideForm = () => {
 
-    $("rideModal").classList.remove("active");
+    $("rideModal")?.classList.remove("active");
 
     editingRideId = null;
 
     $("rideForm").reset();
 
-    updateCalculatedKM();
-
 };
 
 
-/* ==============================
-   METER CALCULATION
-============================== */
-
-function calculateKM() {
-
-    const pickup = Number($("pickupMeter")?.value);
-    const drop = Number($("dropMeter")?.value);
-
-    if (
-        $("pickupMeter")?.value === "" ||
-        $("dropMeter")?.value === "" ||
-        !Number.isFinite(pickup) ||
-        !Number.isFinite(drop) ||
-        drop < pickup
-    ) {
-        return 0;
-    }
-
-    return (drop - pickup) / 1000;
-
-}
-
-
-function updateCalculatedKM() {
-
-    const pickupValue = $("pickupMeter")?.value;
-    const dropValue = $("dropMeter")?.value;
-
-    if (!pickupValue || !dropValue) {
-
-        if ($("calculatedKM")) {
-            $("calculatedKM").textContent = "Distance: 0 KM";
-        }
-
-        return;
-
-    }
-
-    const pickup = Number(pickupValue);
-    const drop = Number(dropValue);
-
-    if (drop < pickup) {
-
-        $("calculatedKM").textContent =
-            "Drop Meter must be greater than Pickup Meter!";
-
-        return;
-
-    }
-
-    const km = (drop - pickup) / 1000;
-
-    $("calculatedKM").textContent =
-        `Distance: ${km.toFixed(2)} KM`;
-
-}
-
-
-if ($("pickupMeter")) {
-    $("pickupMeter").addEventListener(
-        "input",
-        updateCalculatedKM
-    );
-}
-
-if ($("dropMeter")) {
-    $("dropMeter").addEventListener(
-        "input",
-        updateCalculatedKM
-    );
-}
-
-
-/* ==============================
-   SAVE / UPDATE RIDE
-============================== */
+/* SAVE / UPDATE RIDE */
 
 if ($("rideForm")) {
 
@@ -717,52 +686,49 @@ if ($("rideForm")) {
 
         }
 
-        const pickupMeter = Number($("pickupMeter").value);
-        const dropMeter = Number($("dropMeter").value);
+        const pickupLocation = $("pickupLocation").value.trim();
+        const dropLocation = $("dropLocation").value.trim();
+
+        const pickupValue = $("pickup").value.trim();
+        const dropValue = $("drop").value.trim();
+
+        const pickup = Number(pickupValue);
+        const drop = Number(dropValue);
+
+        if (!pickupLocation || !dropLocation) {
+            alert("Enter Pickup and Drop Location!");
+            return;
+        }
 
         if (
-            $("pickupMeter").value === "" ||
-            $("dropMeter").value === "" ||
-            !Number.isFinite(pickupMeter) ||
-            !Number.isFinite(dropMeter) ||
-            pickupMeter < 0 ||
-            dropMeter < pickupMeter
+            pickupValue === "" ||
+            dropValue === "" ||
+            !Number.isFinite(pickup) ||
+            !Number.isFinite(drop) ||
+            pickup < 0 ||
+            drop <= pickup
         ) {
 
-            alert(
-                "Please enter valid Pickup Meter and Drop Meter readings!"
-            );
+            alert("Please enter valid Pickup and Drop KM values!");
 
             return;
 
         }
 
-        const calculatedKM =
-            (dropMeter - pickupMeter) / 1000;
-
-        if (calculatedKM <= 0) {
-
-            alert("Distance must be greater than zero!");
-
-            return;
-
-        }
+        const calculatedKM = drop - pickup;
 
         const rideData = {
 
-            pickup: $("pickup").value.trim(),
+            pickupLocation: pickupLocation,
+            dropLocation: dropLocation,
 
-            drop: $("drop").value.trim(),
+            pickup: pickup,
+            drop: drop,
 
             date: $("rideDate").value,
-
             time: $("rideTime").value,
 
-            pickupMeter: pickupMeter,
-
-            dropMeter: dropMeter,
-
-            km: Number(calculatedKM.toFixed(3)),
+            km: Number(calculatedKM.toFixed(2)),
 
             rideNo: Number($("rideNumber").value),
 
@@ -773,14 +739,12 @@ if ($("rideForm")) {
         };
 
         if (
-            !rideData.pickup ||
-            !rideData.drop ||
             !rideData.date ||
             !rideData.time ||
             !Number.isFinite(rideData.rideNo) ||
             rideData.rideNo <= 0 ||
-            rideData.amount < 0 ||
-            !Number.isFinite(rideData.amount)
+            !Number.isFinite(rideData.amount) ||
+            rideData.amount < 0
         ) {
 
             alert("Please enter valid ride details!");
@@ -791,7 +755,7 @@ if ($("rideForm")) {
 
         const btn = $("saveRideBtn");
 
-        btn.disabled = true;
+        if (btn) btn.disabled = true;
 
         try {
 
@@ -826,6 +790,8 @@ if ($("rideForm")) {
 
             closeRideForm();
 
+            setupLastUsedLocations();
+
         } catch (error) {
 
             console.error("Save Ride Error:", error);
@@ -834,7 +800,7 @@ if ($("rideForm")) {
 
         } finally {
 
-            btn.disabled = false;
+            if (btn) btn.disabled = false;
 
         }
 
@@ -843,9 +809,7 @@ if ($("rideForm")) {
 }
 
 
-/* ==============================
-   EDIT RIDE
-============================== */
+/* EDIT RIDE */
 
 window.editRide = id => {
 
@@ -857,49 +821,35 @@ window.editRide = id => {
 
     editingRideId = id;
 
-    $("pickup").value = ride.pickup || "";
+    $("pickupLocation").value = ride.pickupLocation || "";
+    $("dropLocation").value = ride.dropLocation || "";
 
-    $("drop").value = ride.drop || "";
+    $("pickup").value = ride.pickup ?? "";
+    $("drop").value = ride.drop ?? "";
 
     $("rideDate").value = ride.date || "";
-
     $("rideTime").value = ride.time || "";
 
-    $("pickupMeter").value = ride.pickupMeter ?? "";
-
-    $("dropMeter").value = ride.dropMeter ?? "";
-
     $("rideNumber").value = ride.rideNo || "";
-
     $("rideAmount").value = ride.amount ?? "";
 
-    updateCalculatedKM();
+    const modalHeading = document.querySelector(".modal-header h2");
 
-    document.querySelector(".modal-header h2").textContent =
-        "Edit Ride ✏️";
-
-    $("saveRideBtn").innerHTML =
-        '<span class="material-icons-round">save</span> Update Ride';
-
-    $("rideModal").classList.add("active");
-
-    if (
-        ride.pickupMeter == null ||
-        ride.dropMeter == null
-    ) {
-
-        alert(
-            "This is an old ride record. Enter both meter readings before updating it."
-        );
-
+    if (modalHeading) {
+        modalHeading.textContent = "Edit Ride ✏️";
     }
+
+    if ($("saveRideBtn")) {
+        $("saveRideBtn").innerHTML =
+            '<span class="material-icons-round">save</span> Update Ride';
+    }
+
+    $("rideModal")?.classList.add("active");
 
 };
 
 
-/* ==============================
-   DELETE RIDE
-============================== */
+/* DELETE RIDE */
 
 window.deleteRide = async id => {
 
@@ -933,11 +883,13 @@ window.deleteRide = async id => {
 };
 
 
-/* ==============================
-   RIDE CARD
-============================== */
+/* RIDE CARD */
 
 function createRideCard(ride) {
+
+    const distance = ride.km == null
+        ? "Not available"
+        : `${formatAmount(ride.km)} KM`;
 
     return `
 
@@ -954,13 +906,23 @@ function createRideCard(ride) {
             <div class="ride-details">
 
                 <p>
-                    <strong>Pickup:</strong>
-                    ${escapeHTML(ride.pickup)}
+                    <strong>Pickup Location:</strong>
+                    ${escapeHTML(ride.pickupLocation || "Not available")}
                 </p>
 
                 <p>
-                    <strong>Drop:</strong>
-                    ${escapeHTML(ride.drop)}
+                    <strong>Drop Location:</strong>
+                    ${escapeHTML(ride.dropLocation || "Not available")}
+                </p>
+
+                <p>
+                    <strong>Pickup KM:</strong>
+                    ${escapeHTML(ride.pickup ?? "")}
+                </p>
+
+                <p>
+                    <strong>Drop KM:</strong>
+                    ${escapeHTML(ride.drop ?? "")}
                 </p>
 
                 <p>
@@ -975,15 +937,8 @@ function createRideCard(ride) {
 
                 <p>
                     <strong>Distance:</strong>
-                    ${formatAmount(ride.km)} KM
+                    ${distance}
                 </p>
-
-                ${ride.pickupMeter != null && ride.dropMeter != null ? `
-                <p>
-                    <strong>Meter:</strong>
-                    ${escapeHTML(ride.pickupMeter)} - ${escapeHTML(ride.dropMeter)}
-                </p>
-                ` : ""}
 
             </div>
 
@@ -1010,9 +965,7 @@ function createRideCard(ride) {
 }
 
 
-/* ==============================
-   EMPTY STATE
-============================== */
+/* EMPTY STATE */
 
 function emptyState(title, description) {
 
@@ -1035,14 +988,13 @@ function emptyState(title, description) {
 }
 
 
-/* ==============================
-   RENDER RIDES + DAILY CALCULATION
-============================== */
+/* DASHBOARD - TODAY ONLY */
 
 function renderRides() {
 
     const today = getToday();
 
+    // Only today's rides are included in dashboard totals
     const todayRides = rides.filter(
         ride => ride.date === today
     );
@@ -1085,14 +1037,13 @@ function renderRides() {
             "₹" + formatAmount(totalProfit);
     }
 
+    // History always displays all dates
     renderHistory();
 
 }
 
 
-/* ==============================
-   RIDE HISTORY
-============================== */
+/* RIDE HISTORY - ALL DATES */
 
 function renderHistory() {
 
@@ -1104,11 +1055,14 @@ function renderHistory() {
     const selectedDate =
         $("historyDateFilter")?.value || "";
 
+    // No date filter = all saved rides
     const filteredRides = rides.filter(ride => {
 
         const matchesSearch =
-            String(ride.pickup || "").toLowerCase().includes(search) ||
-            String(ride.drop || "").toLowerCase().includes(search);
+            String(ride.pickupLocation || "").toLowerCase().includes(search) ||
+            String(ride.dropLocation || "").toLowerCase().includes(search) ||
+            String(ride.pickup ?? "").includes(search) ||
+            String(ride.drop ?? "").includes(search);
 
         const matchesDate =
             !selectedDate || ride.date === selectedDate;
@@ -1122,12 +1076,22 @@ function renderHistory() {
         $("dailyHistoryList").innerHTML =
             emptyState(
                 "No History Yet",
-                "Your daily collection will appear here."
+                "Your saved rides will appear here."
             );
 
         return;
 
     }
+
+    // Newest ride date first
+    filteredRides.sort((a, b) => {
+
+        const dateA = `${a.date || ""} ${a.time || ""}`;
+        const dateB = `${b.date || ""} ${b.time || ""}`;
+
+        return dateB.localeCompare(dateA);
+
+    });
 
     $("dailyHistoryList").innerHTML =
         filteredRides.map(createRideCard).join("");
@@ -1135,9 +1099,7 @@ function renderHistory() {
 }
 
 
-/* ==============================
-   HISTORY SEARCH
-============================== */
+/* HISTORY SEARCH */
 
 if ($("historySearch")) {
 
@@ -1158,9 +1120,7 @@ if ($("historyDateFilter")) {
 }
 
 
-/* ==============================
-   CLEAR HISTORY FILTER
-============================== */
+/* CLEAR HISTORY FILTER */
 
 window.clearHistoryFilter = () => {
 
@@ -1177,18 +1137,19 @@ window.clearHistoryFilter = () => {
 };
 
 
-/* ==============================
-   PAGE NAVIGATION
-============================== */
+/* PAGE NAVIGATION */
 
 window.showPage = page => {
 
     const home = $("homePage");
     const history = $("historyPage");
 
+    if (!home || !history) return;
+
     if (page === "history") {
 
         home.style.display = "none";
+
         history.style.display = "block";
 
         renderHistory();
@@ -1196,6 +1157,7 @@ window.showPage = page => {
     } else {
 
         home.style.display = "block";
+
         history.style.display = "none";
 
     }
@@ -1208,47 +1170,54 @@ window.showPage = page => {
         document.querySelectorAll(".nav-item");
 
     if (page === "history") {
+
         navItems[1]?.classList.add("active");
+
     } else {
+
         navItems[0]?.classList.add("active");
+
     }
 
 };
 
 
-/* ==============================
-   DOWNLOAD RIDES AS CSV
-============================== */
+/* DOWNLOAD RIDES AS CSV */
 
 window.downloadRides = () => {
 
     if (!rides.length) {
+
         alert("No ride records available to download!");
+
         return;
+
     }
 
     const headers = [
         "Ride Number",
-        "Pickup",
-        "Drop",
+        "Pickup Location",
+        "Drop Location",
+        "Pickup KM",
+        "Drop KM",
         "Date",
         "Time",
-        "Pickup Meter",
-        "Drop Meter",
-        "KM",
+        "Distance KM",
         "Amount"
     ];
 
     const rows = rides.map(ride => [
+
         ride.rideNo ?? "",
+        ride.pickupLocation ?? "",
+        ride.dropLocation ?? "",
         ride.pickup ?? "",
         ride.drop ?? "",
         ride.date ?? "",
         ride.time ?? "",
-        ride.pickupMeter ?? "",
-        ride.dropMeter ?? "",
         ride.km ?? "",
         ride.amount ?? ""
+
     ]);
 
     const csvContent = [
@@ -1270,6 +1239,7 @@ window.downloadRides = () => {
     const link = document.createElement("a");
 
     link.href = url;
+
     link.download = "TSY_Diary_Ride_History.csv";
 
     document.body.appendChild(link);
@@ -1283,21 +1253,19 @@ window.downloadRides = () => {
 };
 
 
-/* ==============================
-   INITIAL SETTINGS
-============================== */
+/* INITIAL SETTINGS */
 
 loadDieselSettings();
 
 setDefaultDateTime();
 
+scheduleMidnightRefresh();
+
 console.log("TSY DIARY Loaded Successfully!");
 
 
 
-/* ==============================
-   BACK BUTTON FUNCTION
-============================== */
+/* BACK BUTTON */
 
 window.goBack = function () {
 
